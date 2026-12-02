@@ -58,6 +58,7 @@
   --okLine:#2A5236; --warnLine:#5A4520; --badLine:#5C2B28; --infoLine:#28446B;
   --btnA:#F5A524; --btnB:#F9BD55; --onAcc:#1C1C1E;
 }
+:root.toi select option,:root.toi select optgroup{background-color:#1C1C1F;color:#EDEDEF} /* S161: Chrome Windows vẽ khung xổ xuống theo màu từng dòng — tô thẳng cho chắc */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg)}
 body{font-family:var(--sans);color:var(--txt);font-size:16px;line-height:1.45;
@@ -465,7 +466,7 @@ body{font-family:var(--sans);font-feature-settings:"lnum" 1}
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>PEROMA<i>BẢN NHÂN VIÊN · 02/12/2026-R61</i></h1>
+      <h1>PEROMA<i>BẢN NHÂN VIÊN · 02/12/2026-R62</i></h1>
       <span id="dbDen" style="font-size:12px;color:var(--brandTx);cursor:pointer;white-space:nowrap" title="Bấm để đồng bộ ngay">⚪ Đồng bộ</span>
       <button class="who" id="btnSangToi" type="button">☀</button>
       <button class="who" id="whoBtn">—</button>
