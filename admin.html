@@ -9837,13 +9837,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlgRes)dongDlg(null
   buMa();
   const doiTCCS=dongBoTCCSKhoaLucNap();
   khoaXuatXu();
-  if(capNhatMacDinhTemCu()||doiTCCS)luuNgay();
+  if(capNhatMacDinhTemCu())luuNgay();
   ve();docao();
   const vongLap=dbBatDauVongLap(); // 30/09: chờ kiểm tra máy chủ cũ xong mới kéo cấu hình
   /* 27/08/2026 — bản S2: hiện dữ liệu cục bộ NGAY (không chờ mạng), rồi mới thử lấy cấu hình
      mới hơn từ Sheet ở nền — nếu có bản mới sẽ tự vẽ lại. Không await ở đây, để mở app không
      bị treo khi mất mạng hoặc máy chủ chậm. */
-  vongLap.then(dbKeoCauHinhNeuMoiHon);
+  vongLap.then(dbKeoCauHinhNeuMoiHon).then(()=>{ /* S162: hồ sơ tem khoá TCCS vừa đổi → lưu SAU khi đã biết bản trên Sheet (lưu trước khi kéo sẽ đè/ báo "máy khác vừa lưu" vô cớ); khớp Sheet rồi thì luuNgay không đẩy lại y nguyên */
+    if((dongBoTCCSKhoaLucNap()||doiTCCS)&&dongBoCauHinhTs)luuNgay()});
 })();
 /* 10/09/2026 — bản S7: đăng ký sw.js để app mở được khi mất mạng (khách duyệt như ngoại lệ có
    chủ đích với quy tắc 1 file — xem chú thích đầu sw.js). CHỈ đăng ký trên https hoặc máy
