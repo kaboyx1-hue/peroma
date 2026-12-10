@@ -2031,9 +2031,9 @@ html.hv-tat #huyHieu{transition:none}
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 10/12/2026-S163</span></i></h1>
+      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 10/12/2026-S164</span></i></h1>
       <button class="tbtn" id="btnSangToi" type="button">☀</button>
-      <div class="verFoot">BẢN 10/12/2026-S163</div>
+      <div class="verFoot">BẢN 10/12/2026-S164</div>
       <a class="tbtn" href="nhanvien.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block" title="Mở app Nhân viên ở tab mới — xem nhanh không cần thoát Admin">👷 Nhân viên</a>
       <button class="tbtn" id="editBtn">Quản lý</button>
     </div>
@@ -4406,7 +4406,7 @@ function veTemKhoa(p,i,ma){
   TEM_O.forEach(([k,nhan,hint,bb])=>{
     const v=TEM_KHOI_CTY.includes(k)?temGT(p.hstem,k):((p.hstem||{})[k]||'');
     o+=`<div class="tf"><label>${esc(nhan)}${bb?'<i>*</i>':''}</label>`;
-    o+=v?`<div class="tccsval">${esc(v)}</div>`:`<div class="tccsval trong">— chưa có trong TCCS —</div>`;
+    o+=v?`<div class="tccsval">${esc(v)}</div>`:bb?`<div class="tccsval trong">— chưa có trong TCCS · thiếu ô này thì KHÔNG in được tem —</div>`:`<div class="tccsval" style="color:var(--mut,#888);font-style:italic">— TCCS không ghi · không bắt buộc, tem bỏ qua dòng này —</div>`; // S164: ô không bắt buộc trống KHÔNG tô đỏ (chủ tưởng nó chặn in)
     if(hint)o+=`<div class="hint">${esc(hint)}</div>`;
     o+=`</div>`;
   });
@@ -9842,6 +9842,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlgRes)dongDlg(null
   khoaXuatXu();
   if(capNhatMacDinhTemCu())luuNgay();
   ve();docao();
+  { const ht=new URLSearchParams(location.hash.slice(1)).get('tem'); // S164: máy NV bấm 'Mở Admin để sửa' → tới thẳng hồ sơ tem của mặt hàng
+    if(ht){const i=sp.findIndex(x=>x.ten===ht); if(i>=0)ctDenMuc(i,'tem'); try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}} }
   const vongLap=dbBatDauVongLap(); // 30/09: chờ kiểm tra máy chủ cũ xong mới kéo cấu hình
   /* 27/08/2026 — bản S2: hiện dữ liệu cục bộ NGAY (không chờ mạng), rồi mới thử lấy cấu hình
      mới hơn từ Sheet ở nền — nếu có bản mới sẽ tự vẽ lại. Không await ở đây, để mở app không

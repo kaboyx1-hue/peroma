@@ -466,7 +466,7 @@ body{font-family:var(--sans);font-feature-settings:"lnum" 1}
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>PEROMA<i>BẢN NHÂN VIÊN · 02/12/2026-R62</i></h1>
+      <h1>PEROMA<i>BẢN NHÂN VIÊN · 10/12/2026-R63</i></h1>
       <span id="dbDen" style="font-size:12px;color:var(--brandTx);cursor:pointer;white-space:nowrap" title="Bấm để đồng bộ ngay">⚪ Đồng bộ</span>
       <button class="who" id="btnSangToi" type="button">☀</button>
       <button class="who" id="whoBtn">—</button>
@@ -967,6 +967,7 @@ const ctHL=p=>{const r=String(p&&p.pkbCT||'').trim();if(r)return{ct:r,rieng:true
   const c=cp.find(x=>x.ten===(p&&p.pkbChat));return{ct:String(c&&c.ct||''),rieng:false}};
 const hanDung=(iso,nam)=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/),y=parseInt(nam,10);
   return (!m||!isFinite(y)||y<=0)?'':`${m[3]}/${m[2]}/${+m[1]+y}`};
+const TEM_TEN={thanhPhan:'Thành phần',congDung:'Công dụng',doAm:'Độ ẩm',hdsd:'Hướng dẫn sử dụng',baoQuan:'Hướng dẫn bảo quản',xuatXu:'Xuất xứ',soTCCS:'Số hiệu TCCS',hsdNam:'Hạn sử dụng'};
 const temThieu=p=>{const t=p&&p.hstem||{};
   // S20/R14: bỏ tenVN — tem in tên mặt hàng trong Danh mục, tên theo TCCS không còn bắt buộc (khớp bản Admin)
   return ['thanhPhan','congDung','doAm','hdsd','baoQuan','xuatXu','soTCCS','hsdNam']
@@ -2057,9 +2058,12 @@ async function inTem(id,quaFile,luonHoi){
   if(!p){await hoi('Không in được',`Mặt hàng <b>${esc(r.sp)}</b> không có trong cấu hình máy này.`,{nutOK:'Đã hiểu',nutHuy:'Đóng'});return}
   if(khongTem(p)){await hoi('Mặt hàng không in tem phụ',`<b>${esc(p.ten)}</b> được cài <b>không in tem phụ</b> — bao bì đã có đủ thông tin, chỉ cần ghi số lô <b>${esc(lotDep(r.lot))}</b>.`,{nutOK:'Đã hiểu',nutHuy:'Đóng'});return}
   const th=temThieu(p);
-  if(th.length){await hoi('Chưa in được tem',
-    `<b>${esc(p.ten)}</b> chưa có đủ hồ sơ tem.<br><br>Còn thiếu <b>${th.length}</b> mục.<br>Báo quản lý bổ sung rồi nạp lại cấu hình.`,
-    {nutOK:'Đã hiểu',nutHuy:'Đóng'});return}
+  if(th.length){if(await hoi('Chưa in được tem',
+    `<b>${esc(p.ten)}</b> chưa có đủ hồ sơ tem.<br><br>Còn thiếu <b>${th.length}</b> mục: <b>${th.map(k=>esc(TEM_TEN[k]||k)).join(', ')}</b>.<br>Quản lý mở Admin bổ sung (bấm nút dưới, Admin tự mở đúng hồ sơ tem), xong máy này tự tải lại sau ~2 phút.`,
+    {nutOK:'Mở Admin để sửa',nutHuy:'Đóng'})){ // R63: ghi rõ ô thiếu + nút sang đúng chỗ sửa
+    const u=/github.io|localhost|127.0.0.1/.test(location.host)?new URL('admin.html',location.href).href:'https://kaboyx1-hue.github.io/peroma/admin.html';
+    window.open(u+'#tem='+encodeURIComponent(p.ten),'_blank')}
+    return}
   // S17/R11: mở bảng dàn trang khi bấm "Dàn trang", hoặc khi khổ đang lưu không vừa / chữ nhỏ chưa được duyệt
   let pIn=p;
   if(luonHoi||xetKhoTem(r,p)){ const kqDT=await moDanTem(r,p,quaFile); if(!kqDT)return;
