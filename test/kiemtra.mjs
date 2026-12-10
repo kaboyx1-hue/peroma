@@ -90,7 +90,7 @@ ok('CT: lọc + ô tìm dùng chung được, bỏ lọc thì hiện đủ lại
 ok('CT: trang hồ sơ có 5 nhóm (S23 thêm Giá thành) + 5 ô neo nhảy tới nhóm', ctKq.neo);
 ok('CT: lọc/mở hồ sơ KHÔNG đổi dữ liệu mặt hàng', ctKq.khongDoiDuLieu);
 /* S12 (10/09/2026) — khai nguyên liệu tại chỗ, đường dẫn bổ sung, nút thu gọn hồ sơ tem */
-const s12Goc=await E(()=>{const k=sp.find(x=>x.ten==='Cát Zaka pro');if(k)k.temMoKhoa=true;return JSON.stringify({sp,nlDM})}); // S162: mã 42 (Yeecat) đã khoá theo TCCS → mở khoá để thử luồng sửa tay
+const s12Goc=await E(()=>{const k=sp.find(x=>x.ten==='Cát Zaka pro');if(k){k.temMoKhoa=true;k.hstem={...k.hstem,baoQuan:''}}return JSON.stringify({sp,nlDM})}); // S162: mã 42 (Yeecat) đã khoá theo TCCS → mở khoá để thử luồng sửa tay
 const s12i=await E(()=>{const i=sp.findIndex(x=>x.ten==='Cát Zaka pro'); locCT='all'; $('q').value=''; mo.clear(); chuyenTab('ct'); return i});
 ok('S12: mặt hàng thiếu thông tin có đường dẫn bổ sung ngay trên dòng', await Ea(i=>!!document.querySelector('.ctfx[data-ctgo="h"][data-ci="'+i+'"]'),s12i));
 await p.click('.ctfx[data-ctgo="h"][data-ci="'+s12i+'"]'); await p.waitForTimeout(500);
