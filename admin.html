@@ -2031,9 +2031,9 @@ html.hv-tat #huyHieu{transition:none}
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 02/12/2026-S161</span></i></h1>
+      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 10/12/2026-S162</span></i></h1>
       <button class="tbtn" id="btnSangToi" type="button">☀</button>
-      <div class="verFoot">BẢN 02/12/2026-S161</div>
+      <div class="verFoot">BẢN 10/12/2026-S162</div>
       <a class="tbtn" href="nhanvien.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block" title="Mở app Nhân viên ở tab mới — xem nhanh không cần thoát Admin">👷 Nhân viên</a>
       <button class="tbtn" id="editBtn">Quản lý</button>
     </div>
@@ -2320,7 +2320,7 @@ function apDungCauHinhTuServer(c){
     sp.forEach(x=>{if(!(x.dauRa||[]).length)x.dauRa=drMacDinh(x.ten);pbTuDong(x)});
   }
   if(Array.isArray(c.kho)&&c.kho.length)kho=c.kho;
-  if(gopKhongMui())setTimeout(luuNgay,0); // đẩy bản đã gộp lên máy chủ để máy khác không kéo bản trùng về
+  if(gopKhongMui()|dongBoTCCSKhoaLucNap())setTimeout(luuNgay,0); /* S162: bản server chưa khớp TCCS khoá → khớp lại rồi đẩy lên */ // đẩy bản đã gộp lên máy chủ để máy khác không kéo bản trùng về
   if(Array.isArray(c.cp))cp=c.cp;
   if(Array.isArray(c.dr)&&c.dr.length)dr=c.dr;
   if(!dr.includes('500 g'))dr.unshift('500 g');
@@ -2845,13 +2845,13 @@ const TCCS_DATA={
     congDung:'Dùng để đổ vào khay vệ sinh, giúp mèo che lấp và xử lý chất thải theo bản năng. Cát vón cục nhanh khi tiếp xúc chất thải, khoanh gọn chất thải để hốt riêng, hạn chế mùi hôi phát tán, giữ khay vệ sinh khô ráo, sạch sẽ.',
     kichThuoc:'0,5 – 3,5 mm',doAm:'≤ 10%',hdsdNhom:0,
     xuatXu:'Việt Nam',soTCCS:'01:2026/KH',hsdNam:'10'},
-  '41':{tenVN:'ZAKA',thanhPhan:'Cao lanh, hương liệu',
+  '41':{tenVN:'CÁT VỆ SINH CHO MÈO – CATEE',thanhPhan:'Cao lanh, hương liệu', // 10/12/2026: Zaka liti thường → Catee, TCCS 01:2026/CATEE
     congDung:'Dùng để đổ vào khay vệ sinh, giúp mèo che lấp và xử lý chất thải theo bản năng. Cát vón cục nhanh khi tiếp xúc chất thải, khoanh gọn chất thải để hốt riêng, hạn chế mùi hôi phát tán, giữ khay vệ sinh khô ráo, sạch sẽ.',hdsdNhom:0,
-    xuatXu:'Việt Nam',soTCCS:'01:2026/ZAKA',hsdNam:'10'},
-  '42':{tenVN:'ZAKA PRO',thanhPhan:'Bentonite, cao lanh, hương liệu',
+    xuatXu:'Việt Nam',soTCCS:'01:2026/CATEE',hsdNam:'10'},
+  '42':{tenVN:'CÁT VỆ SINH CHO MÈO – YEECAT',thanhPhan:'Cao lanh, bentonite, hương liệu', // 10/12/2026: Zaka pro → Yeecat, TCCS 03:2026/YEECAT (75% cao lanh + 25% bentonite nhập), HSD 5 năm
     congDung:'Dùng để đổ vào khay vệ sinh, giúp mèo che lấp và xử lý chất thải theo bản năng. Cát vón cục nhanh khi tiếp xúc chất thải, khoanh gọn chất thải để hốt riêng, hạn chế mùi hôi phát tán, giữ khay vệ sinh khô ráo, sạch sẽ.',hdsdNhom:0,
     xuatXu:'Sản xuất tại Việt Nam từ nguyên liệu trong nước và nguyên liệu nhập khẩu',
-    soTCCS:'02:2026/ZAKA',hsdNam:'10'},
+    soTCCS:'03:2026/YEECAT',hsdNam:'5'},
   '31':{tenVN:'Cát tắm dành cho hamster — HAMBII',thanhPhan:'Bột đá, hương liệu',
     congDung:'Dùng để hamster tắm khô, tự làm sạch lông và loại bỏ dầu thừa trên da mà không cần dùng nước. Đổ một lớp vào khay tắm riêng cho thú cưng vùi mình.',hdsdNhom:1,
     xuatXu:'Việt Nam',soTCCS:'01:2026/HAMBII',hsdNam:'10'},
@@ -2923,7 +2923,7 @@ const TCCS_CHUA_RO=['Cát sand to'];
    Khoá theo MÃ SẢN PHẨM. Chỉ có mã '32' (HAMBII Little Mars) để thử — CHƯA áp cho mặt hàng
    khác, chờ khách xác nhận cách này ổn rồi mới mở rộng thêm (xem project doc). */
 TCCS_DATA['02']=TCCS_DATA['35']; TCCS_DATA['03']=TCCS_DATA['36']; // 16/11/2026: gỗ nén mang mã đã in tem 02/03 (35/36 = Không dùng) — TCCS theo mã thật
-const TCCS_KHOA=['32'];
+const TCCS_KHOA=['32','42']; // 10/12/2026 S162: thêm Yeecat theo yêu cầu chủ
 /* Áp TOÀN BỘ hstem từ TCCS_DATA cho 1 mặt hàng đã khoá — ghi đè hoàn toàn (khác apTCCS()
    chỉ điền ô trống), vì mặt hàng khoá thì không có "ô đã nhập tay" để giữ nữa. */
 function apTCCSKhoa(i){
@@ -2940,11 +2940,11 @@ function apTCCSKhoa(i){
    không chờ admin bấm nút (vì không còn chỗ nào cho admin tự gõ để mà "giữ" nữa). */
 /* S18: phần chung cuối tem (công ty, cảnh báo, tiêu đề) không thuộc nội dung TCCS — áp/khoá TCCS phải giữ nguyên */
 const giuKhoiCty=t=>{const o={};TEM_KHOI_CTY.forEach(k=>{if(t&&typeof t[k]==='string')o[k]=t[k]});if(t&&t.sangChiet)o.sangChiet=1;['nsxTen','nsxDiaChi','nsxNuoc','nsxHSD','nsxTCCS'].forEach(k=>{if(t&&t[k])o[k]=t[k]});return o}; // S132: nạp TCCS không làm mất kiểu Sang chiết
-function dongBoTCCSKhoaLucNap(){
+function dongBoTCCSKhoaLucNap(){ let doi=false; // trả true nếu có mặt hàng đổi hồ sơ tem (để lưu + đẩy lên Sheet cho máy nhân viên in đúng)
   sp.forEach(p=>{const ma=hai(p.maSP);
     // S14: mặt hàng chủ đã MỞ KHOÁ để sửa tay (p.temMoKhoa) thì KHÔNG ghi đè — nếu không, mỗi lần mở
     // app là mất sạch phần đã sửa. Khoá lại (nút "Khoá lại theo TCCS") thì lại khớp TCCS như cũ.
-    if(TCCS_KHOA.includes(ma)&&TCCS_DATA[ma]&&!p.temMoKhoa)p.hstem={...temTrong(),...TCCS_DATA[ma],...giuKhoiCty(p.hstem)}});
+    if(TCCS_KHOA.includes(ma)&&TCCS_DATA[ma]&&!p.temMoKhoa){const sx=o=>JSON.stringify(o||{},Object.keys(o||{}).sort()),truoc=sx(p.hstem);p.hstem={...temTrong(),...TCCS_DATA[ma],...giuKhoiCty(p.hstem)};if(sx(p.hstem)!==truoc)doi=true}}); return doi;
 }
 /* 25/08/2026 — khoá "Xuất xứ": không cho gõ tay nữa (xem veTem()), chỉ đảm bảo mặt hàng nào
    đang trống ô này thì có giá trị mặc định "Sản xuất tại Việt Nam". KHÔNG đụng vào nội dung
@@ -9835,9 +9835,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlgRes)dongDlg(null
      đổi (xem bumpRecipeVersion: nhánh recipeFingerprint===undefined không tăng version). */
   sp.forEach(x=>bumpRecipeVersion(x));
   buMa();
-  dongBoTCCSKhoaLucNap();
+  const doiTCCS=dongBoTCCSKhoaLucNap();
   khoaXuatXu();
-  if(capNhatMacDinhTemCu())luuNgay();
+  if(capNhatMacDinhTemCu()||doiTCCS)luuNgay();
   ve();docao();
   const vongLap=dbBatDauVongLap(); // 30/09: chờ kiểm tra máy chủ cũ xong mới kéo cấu hình
   /* 27/08/2026 — bản S2: hiện dữ liệu cục bộ NGAY (không chờ mạng), rồi mới thử lấy cấu hình
