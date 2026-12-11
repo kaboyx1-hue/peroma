@@ -28,7 +28,7 @@ await p.goto(FILE); await p.waitForTimeout(900);
 const E=f=>p.evaluate(f), Ea=(f,a)=>p.evaluate(f,a);
 
 console.log('\n── A. KHỞI ĐỘNG ──');
-ok('S145: 10 tab xếp theo 5 nhóm Hôm nay / Sản xuất / Kho / Báo cáo / Thiết lập', (await E(()=>[...document.querySelectorAll('.tab')].map(t=>t.dataset.tab).join()+'|'+[...document.querySelectorAll('.tab-nhom')].map(x=>x.textContent).join()))==='tq,sx,chuoi,kho,bc,gv,ct,ma,ho,sl|Hôm nay,Sản xuất,Kho,Báo cáo,Thiết lập');
+ok('S166: menu gom còn 6 mục chính (Tổng quan · Sản xuất · Mặt hàng · Kho · Báo cáo · Cài đặt); Tra lô, Giá vốn, Danh mục, Tủ hồ sơ là nút con ở đầu trang', (await E(()=>{const vis=[...document.querySelectorAll('.tabs .tab')].filter(t=>getComputedStyle(t).display!=='none').map(t=>t.dataset.tab).join();chuyenTab('chuoi');const t2=[...document.querySelectorAll('#tabs2 [data-tab2]')].map(b=>b.dataset.tab2+(b.classList.contains('on')?'*':'')).join();const sxOn=document.querySelector('.tab[data-tab="sx"]').classList.contains('on');chuyenTab('tq');return vis+'|'+t2+'|'+sxOn}))==='tq,sx,ct,kho,bc,sl|sx,chuoi*|true');
 /* S10 (10/09/2026) — trang Tổng quan: mở app vào đây, CHỈ ĐỌC, số khớp dữ liệu, bấm mẻ mở đúng lô */
 ok('TQ: mở app vào trang Tổng quan', (await E(()=>tab==='tq'&&document.getElementById('viewTQ').style.display===''&&document.getElementById('viewCT').style.display==='none'&&document.querySelector('.tab.on').dataset.tab==='tq')));
 const tqKq=await E(()=>{

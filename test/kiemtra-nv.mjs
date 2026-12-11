@@ -55,7 +55,7 @@ ok('nhắc nạp cấu hình', /Nạp cấu hình/.test(await E(()=>$('view').in
 ok('không có mặt hàng nào', (await E(()=>sp.length))===0);
 
 console.log('\n── B. NẠP CẤU HÌNH ──');
-await p.click('[data-tab="dl"]'); await p.waitForTimeout(300);
+await p.click('[data-tab="them"]'); await p.click('#view .them-o[data-tab="dl"]'); await p.waitForTimeout(300);
 await p.setInputFiles('#fIn','/tmp/nv/cauhinh.json'); await p.waitForTimeout(400);
 await p.click('#dlgO'); await p.waitForTimeout(500);
 ok('nạp được 3 mặt hàng', (await E(()=>sp.length))===3);
@@ -242,14 +242,14 @@ ok('tem có hạn dùng', /đến 22\/08\/2036|đến \d{2}\/\d{2}\/20\d{2}/.tes
 ok('#temIn là con trực tiếp của body', (await E(()=>$('temIn').parentElement.tagName))==='BODY');
 
 console.log('\n── M. CÔNG THỨC PHUN (chỉ đọc) ──');
-await p.click('[data-tab="cp"]'); await p.waitForTimeout(350);
+await p.click('[data-tab="them"]'); await p.click('#view .them-o[data-tab="cp"]'); await p.waitForTimeout(350);
 const cpt=await E(()=>$('view').innerText);
 ok('hiện công thức riêng của mặt hàng', /Nước 8L \+ A 350ml/.test(cpt));
 ok('ghi rõ là công thức riêng', /riêng cho mặt hàng này/i.test(cpt));
 ok('không có ô sửa công thức', (await E(()=>document.querySelectorAll('#view textarea').length))===0);
 
 console.log('\n── N. GỬI MẺ CHO QUẢN LÝ ──');
-await p.click('[data-tab="dl"]'); await p.waitForTimeout(350);
+await p.click('[data-tab="them"]'); await p.click('#view .them-o[data-tab="dl"]'); await p.waitForTimeout(350);
 const dl=p.waitForEvent('download',{timeout:8000});
 await p.click('[data-xuat]');
 let xu=false,ten='';
@@ -1138,6 +1138,14 @@ const r60=await E(()=>{const g=[nkHT,tonKhoNV]; const d=new Date(Date.now()-5*86
   const an=getComputedStyle(document.querySelector('[data-tab="bc"]')).display==='none';
   [nkHT,tonKhoNV]=g; tab='me'; ve(); return {cam,khongCam,thang,an}});
 ok('R60: số tồn dưới mức nên đặt tô cam (mục không dùng thì không), Tra mọi lô có ô tháng, ẩn tab Chốt thực tế', r60.cam&&r60.khongCam&&r60.thang&&r60.an, JSON.stringify(r60));
+{ // R65: menu gom còn Pha mẻ · Tra lô · Thêm; Thêm mở trang 4 ô, bấm ô sang đúng mục, nút Thêm vẫn sáng
+  await p.click('[data-tab="them"]'); await p.waitForTimeout(250);
+  const r65=await E(()=>({chinh:[...document.querySelectorAll('.tabs .tab')].filter(t=>getComputedStyle(t).display!=='none').map(t=>t.dataset.tab).join(),o:document.querySelectorAll('#view .them-o').length}));
+  await p.click('#view .them-o[data-tab="kho"]'); await p.waitForTimeout(250);
+  const sau=await E(()=>tab+'|'+document.querySelector('.tab[data-tab="them"]').classList.contains('on')+'|'+document.querySelector('#tabs2 [data-tab="kho"]').classList.contains('on'));
+  ok('R65: menu chính chỉ còn Pha mẻ · Tra lô · Thêm; trang Thêm có 4 ô; bấm ô Kho sang Kho, nút Thêm vẫn sáng', r65.chinh==='me,lo,them'&&r65.o===4&&sau==='kho|true|true', JSON.stringify(r65)+' '+sau);
+  await p.click('[data-tab="me"]'); await p.waitForTimeout(200);
+}
 ok('không có lỗi console', cerr.length===0, cerr.slice(0,2).join(' | '));
 console.log(`\nKẾT QUẢ:  ${dat} đạt · ${hong} hỏng`);
 if(hong)console.log('CẦN SỬA:\n  - '+loi.join('\n  - '));

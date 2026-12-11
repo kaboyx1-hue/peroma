@@ -43,7 +43,7 @@ ok('admin xuất được cấu hình', fs.existsSync('/tmp/cauhinh_admin.json')
 // ── 2. NHÂN VIÊN: nạp cấu hình, ghi mẻ, xuất
 const N=await ctx.newPage(); N.on('pageerror',e=>err.push('NV '+e.message));
 await N.goto('http://127.0.0.1:8777/nv/peroma-nhanvien.html'); await N.waitForTimeout(700);
-await N.click('[data-tab="dl"]'); await N.waitForTimeout(250);
+await N.click('[data-tab="them"]'); await N.click('#view .them-o[data-tab="dl"]'); await N.waitForTimeout(250);
 await N.setInputFiles('#fIn','/tmp/cauhinh_admin.json'); await N.waitForTimeout(400);
 await N.click('#dlgO'); await N.waitForTimeout(500);
 ok('nhân viên nạp được cấu hình admin', (await N.evaluate(()=>sp.length))===11);
@@ -74,7 +74,7 @@ ok('nhân viên gửi được báo cáo tiến độ cuối ngày', (await N.ev
 ok('báo cáo tiến độ gắn đúng lô + kế hoạch lấy từ nk',
   (await N.evaluate(()=>bcNgay[0].lot===nk[0].lot && bcNgay[0].kgKeHoach===nk[0].sl && bcNgay[0].sp===nk[0].sp)));
 
-await N.click('[data-tab="dl"]'); await N.waitForTimeout(300);
+await N.click('[data-tab="them"]'); await N.click('#view .them-o[data-tab="dl"]'); await N.waitForTimeout(300);
 const d2=N.waitForEvent('download',{timeout:9000});
 await N.click('[data-xuat]');
 const f2=await d2; await f2.saveAs('/tmp/me_nv.json');

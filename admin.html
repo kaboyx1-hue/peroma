@@ -2025,15 +2025,42 @@ html.hv-tat #huyHieu{transition:none}
 .nr-khoa{font-size:11.5px;font-weight:800;color:var(--txt-3);align-self:center}.nr-chot{color:var(--accTx,#C2410C)!important;font-weight:800}
 .nh-dungsai{display:block;margin-top:6px;font-size:12.5px}.nh-dungsai input{width:56px;margin:0 4px;padding:2px 6px;border:1px solid var(--line-2);border-radius:6px;font:inherit}
 .nr-cu{margin-top:6px;padding:7px 9px;border-radius:9px;background:var(--warnBg,#FFF4E0);color:var(--warnTx,#8A5A00);font-size:12.5px}
+/* ═══ 10/12/2026 — S165: RÀ GIAO DIỆN THEO NGUYÊN TẮC ASTRYX (cùng bộ ZAKA cài 10/12). GIỮ bản sắc san hô S75/S76 khách đã chọn;
+   chỉ sửa chỗ làm rối: (1) màu nhấn dành cho nút chính, không tô mọi khối; (2) chữ số không tô màu (ZAKA: số tô màu là "phèn");
+   (3) nhãn nhỏ đủ đọc; (4) khoảng cách theo cấp nhóm; (5) điện thoại: ô nhập ≥16px (iPhone khỏi phóng to); (6) sửa nút đè chữ. Chỉ CSS. */
+/* (1) khối bấm-để-vào: thẻ trắng viền mảnh; hồng chỉ hiện khi rê chuột — 5 khối hồng liền nhau thì không còn khối nào nổi */
+:root:not(.toi) .khoi:not(.vao){background:var(--card)!important;border:1px solid #F4D2C7!important}
+:root:not(.toi) .khoi:not(.vao):hover{border-color:#F3654A!important;box-shadow:0 6px 18px -10px rgba(243,101,74,.45)!important}
+:root.toi .khoi:not(.vao){background:#221B1E!important;border:1px solid rgba(255,185,172,.16)!important}
+:root.toi .khoi:not(.vao):hover{border-color:rgba(243,101,74,.6)!important}
+/* đầu bảng lô: nền trung tính, chữ xám — bảng không phải nút */
+.dslo-b th{background:var(--c2)!important;color:var(--tx2)!important;border-bottom:1px solid var(--line2)}
+/* (2) số liệu lớn: chữ đậm màu chữ thường */
+:root :is(.w .so>span:first-child,.xv-lo){background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--tx)!important}
+/* (3) nhãn in hoa: tối thiểu 11.5px */
+.sec,.lop-nhom,.alab,.thead,.tab-nhom{font-size:11.5px!important}
+/* (6) nút Quản lý đè dòng số bản ở đáy menu */
+@media(min-width:900px){#editBtn{bottom:84px}}
+/* (5) điện thoại / máy tính bảng cảm ứng: chữ ô nhập ≥16px */
+@media (max-width:1023.98px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em)!important}}
+/* dòng đang chọn: vạch san hô bên trái đủ báo "đang chọn" — tên giữ màu chữ thường, đỏ dành cho lỗi */
+:root .nh-r.on .nh-ten,:root .nh-r.on .mh-ten b{color:var(--tx)!important}
+/* S166 — gom menu: mục phụ ẩn khỏi menu, hiện thành nút con dưới tiêu đề trang */
+.tabs .tab.phu,.tabs .tab-nhom{display:none!important}
+.tabs2{display:flex;flex-wrap:wrap;gap:6px;margin:0 12px 14px}
+.tabs2 .t2{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);cursor:pointer}
+.tabs2 .t2:hover{border-color:var(--acc)}
+.tabs2 .t2.on{background:var(--accSoft);border-color:var(--acc);color:var(--accTx)}
+.tabs2 .t2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 10/12/2026-S164</span></i></h1>
+      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 11/12/2026-S166</span></i></h1>
       <button class="tbtn" id="btnSangToi" type="button">☀</button>
-      <div class="verFoot">BẢN 10/12/2026-S164</div>
+      <div class="verFoot">BẢN 11/12/2026-S166</div>
       <a class="tbtn" href="nhanvien.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block" title="Mở app Nhân viên ở tab mới — xem nhanh không cần thoát Admin">👷 Nhân viên</a>
       <button class="tbtn" id="editBtn">Quản lý</button>
     </div>
@@ -2042,17 +2069,17 @@ html.hv-tat #huyHieu{transition:none}
       <button class="tab on" data-tab="tq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Tổng quan</span></button>
       <div class="tab-nhom" aria-hidden="true">Sản xuất</div>
       <button class="tab" data-tab="sx"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6l8 5v10z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg><span>Sản xuất</span></button>
-      <button class="tab" data-tab="chuoi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Tra lô · chuỗi</span></button>
+      <button class="tab phu" data-tab="chuoi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Tra lô</span></button>
+      <button class="tab" data-tab="ct"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg><span>Mặt hàng</span></button>
       <div class="tab-nhom" aria-hidden="true">Kho</div>
       <button class="tab" data-tab="kho"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v12H3z"/><path d="M8 20v-7h8v7"/><path d="M8 16h8"/></svg><span>Kho</span></button>
       <div class="tab-nhom" aria-hidden="true">Báo cáo</div>
       <button class="tab" data-tab="bc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M7 17v-6M12 17V5M17 17v-9"/></svg><span>Báo cáo</span></button>
-      <button class="tab" data-tab="gv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Giá vốn</span></button>
+      <button class="tab phu" data-tab="gv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Giá vốn</span></button>
       <div class="tab-nhom" aria-hidden="true">Thiết lập</div>
-      <button class="tab" data-tab="ct"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg><span>Mặt hàng</span></button>
-      <button class="tab" data-tab="ma"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Danh mục</span></button>
-      <button class="tab" data-tab="ho"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9l3 3h4v13H4z"/><path d="M4 9h16"/></svg><span>Tủ hồ sơ</span></button>
-      <button class="tab" data-tab="sl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6M4.5 11.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6"/></svg><span>Hệ thống</span></button>
+      <button class="tab phu" data-tab="ma"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Danh mục</span></button>
+      <button class="tab phu" data-tab="ho"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9l3 3h4v13H4z"/><path d="M4 9h16"/></svg><span>Tủ hồ sơ</span></button>
+      <button class="tab" data-tab="sl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6M4.5 11.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6"/></svg><span>Cài đặt</span></button>
     </div>
     <div class="apply" id="applyBox">
       <div class="arow">
@@ -2065,6 +2092,7 @@ html.hv-tat #huyHieu{transition:none}
   </div>
 
   <div class="td-trang" id="tdTrang"></div>
+  <div class="tabs2" id="tabs2" role="tablist" style="display:none"></div>
   <div id="viewTQ" class="pg"></div>
   <div id="viewCT">
     <div class="cthead" id="ctHead"></div>
@@ -6652,7 +6680,7 @@ const LOP_TT={
   'bc:Lệnh sản xuất theo lô':()=>chipL(lenhDangMo().length?'sap':'gia',lenhDangMo().length+' đang mở')+chipL('gia',lenhDaXong().length+' xong'),
   'bc:Chốt thực tế sản xuất theo lô':()=>chipL('gia',bcNgay.length+' báo cáo'),
   'bc:Số hoá đơn đầu vào':()=>{const d=locNK().filter(r=>r.lot).flatMap(r=>hdCuaMe(r)), th=d.filter(x=>!x.soHD).length;return th?chipL('sap',th+' vật tư thiếu số HĐ'):d.length?chipL('ok','Đủ số HĐ'):''},
-  'bc:Khổ in tem phụ':()=>chipL('gia',temKho==='a4'?'A4 · '+temCot+'×'+temHang:nhietTT(temKho).wHien+'×'+nhietTT(temKho).hHien+' mm'),
+  'bc:Cỡ giấy in tem':()=>chipL('gia',temKho==='a4'?'A4 · '+temCot+'×'+temHang:nhietTT(temKho).wHien+'×'+nhietTT(temKho).hHien+' mm'),
   'bc:Tra cứu số lot':()=>traLot?chipL('gia','Đang tra '+lotDep(traLot)):'',
   'sl:Kết nối &amp; đồng bộ':()=>DONGBO_URL?chipL('ok','Đã nối'):chipL('het','Chưa nối'),
   'sl:Nhận mẻ từ máy nhân viên':()=>nhanNhatKy.length?chipL('gia',nhanNhatKy.length+' lần đã nhận'):'',
@@ -6663,7 +6691,7 @@ const LOP_CH={
   ma:{nhom:{'Mặt hàng':'Mã số lô','Nguyên liệu':'Khác'}},
   kho:{nhom:{'Nguồn hương liệu':'Mua vào & tồn kho','Số hoá đơn đầu vào':'Chứng từ'}}, // S110 (khách: "phải ghi là nguồn nguyên liệu chứ sao lại là hương liệu"): tách khối — trước gộp NL vào khối "Nguồn hương liệu"
   bc:{giu:['Khoảng thời gian'],nhom:{'Sản lượng theo sản phẩm':'Kết quả trong kỳ'}},
-  sx:{giu:['Danh sách lô đã làm'],nhom:{'Đối soát số lô':'Đồng bộ','Lệnh sản xuất theo lô':'Theo dõi sản xuất','Khổ in tem phụ':'In tem & tra lô'},gop:['Đang mở','Đã hoàn thành']},
+  sx:{giu:['Danh sách lô đã làm'],nhom:{'Đối soát số lô':'Đồng bộ','Lệnh sản xuất theo lô':'Theo dõi sản xuất','Cỡ giấy in tem':'In tem & tra lô'},gop:['Đang mở','Đã hoàn thành']},
   gv:{giu:['Bảng giá vốn nhanh']},
   sl:{nhom:{'Kết nối &amp; đồng bộ':'Thường dùng','Dọn dữ liệu thử':'Ít dùng'}},
 };
@@ -7590,7 +7618,7 @@ function veBC(){
   sx+=`<div class="sec">Danh sách lô đã làm</div>${dsLoHTML()}`;
   sx+=`<div class="sec">Đối soát số lô — máy nhân viên ↔ Admin</div><div id="doiSoatThan">${htmlDoiSoat()}</div>`;
   sx+=veLenhSX()+veBaoCaoNgay();
-  sx+=`<div class="sec">Khổ in tem phụ</div>
+  sx+=`<div class="sec">Cỡ giấy in tem</div>
    <div class="tk-kho" role="group" aria-label="Khổ giấy in tem">
      <button type="button" class="${temKho==='a4'?'on':''}" data-temkho="a4">Tờ A4 (nhiều tem/tờ)</button>
      ${khoNhietDS.map(k=>`<button type="button" class="${temKho===k?'on':''}" data-temkho="${k}">${nhietTT(k).wHien}×${nhietTT(k).hHien}mm (1 tem/trang)</button>`).join('')}
@@ -7896,7 +7924,7 @@ function veTQ(){
   let o='<div class="tq">';
   // 15/10/2026: THÔNG BÁO vượt tồn thực tế (khách: "notification trên giao diện chính … nhắc nhở điều chỉnh")
   const cbH=tinhCanhBaoHuong(), cbN=tinhCanhBaoNL();
-  {const n=cxMe().filter(m=>m.ttNguon==='do').length; if(n)o+='<div class="w w-12 tqcb" role="alert"><h4>🔗 '+n+' lô chưa nối được về nguồn</h4><div class="tqcb-g"><button type="button" class="ctsxb on" data-cxden="*">Mở tab Chuỗi</button> Chọn từng lô, app chỉ đúng bước và đúng ô cần sửa.</div></div>'}
+  {const n=cxMe().filter(m=>m.ttNguon==='do').length; if(n)o+='<div class="w w-12 tqcb" role="alert"><h4>🔗 '+n+' lô chưa nối được về nguồn</h4><div class="tqcb-g"><button type="button" class="ctsxb on" data-cxden="*">Mở Tra lô</button> Chọn từng lô, app chỉ đúng bước và đúng ô cần sửa.</div></div>'}
   {const xs=(nlDM||[]).map(t=>[t,doiChieuNL(t)]).filter(([,d])=>d&&d.lech>0.0005&&(d.cho||d.cu)); if(xs.length)o+='<div class="w w-12 tqcb" role="alert"><h4>⚖️ '+xs.length+' nguyên liệu: kho ghi nhiều hơn số đã mua — chờ bạn xác nhận</h4><div class="tqcb-ds">'
     +xs.map(([t,d])=>'<button type="button" data-khophd="'+esc(t)+'" class="tqcb-mon"><b>'+esc(t)+'</b><span>Kho ghi '+fmtSo(d.ton)+' kg, lẽ ra chỉ còn '+fmtSo(d.hd)+' kg — bấm để xem</span></button>').join('')+'</div></div>'} // S159
   {const ld=lanMuaDayChuaChot(); if(ld.length)o+='<div class="w w-12 tqcb" role="alert"><h4>🔒 '+ld.length+' lần mua đã dùng hết — xác nhận chốt để khoá</h4><div class="tqcb-ds">'
@@ -7979,7 +8007,7 @@ function veTQ(){
 
   // Tồn kho hương liệu — như khối "New deals" (các thẻ nhỏ) của mẫu
   o+='<div class="w w-4"><h4>Tồn kho hương liệu <small>'+(canXem?canXem+' cần xem':'')+'</small></h4>'
-    +(huongDs.length?'<div class="tqchips">'+huongDs.map(x=>'<button class="tqchip '+x.tt+'" data-tqnguon="h|||'+esc(x.h)+'" title="Mở tab Danh mục để xem nguồn và tồn kho"><i>+</i>'+esc(x.h)+' <em>'+esc(x.chu)+'</em></button>').join('')+'</div>'
+    +(huongDs.length?'<div class="tqchips">'+huongDs.filter(x=>x.chu!=='chưa khai tồn').map(x=>'<button class="tqchip '+x.tt+'" data-tqnguon="h|||'+esc(x.h)+'" title="Mở tab Danh mục để xem nguồn và tồn kho"><i>+</i>'+esc(x.h)+' <em>'+esc(x.chu)+'</em></button>').join('')+((n=>n?'<button class="tqchip" data-tqgo="kho" title="Mở Kho để khai tồn"><i>+</i>'+n+' hương chưa khai tồn <em>khai ở Kho</em></button>':'')(huongDs.filter(x=>x.chu==='chưa khai tồn').length))+'</div>'
       :'<div class="tqtrong">Chưa có hương nào trong danh mục.</div>')
     +'<button class="xem" data-tqgo="kho">Xem kho →</button></div>';
 
@@ -7993,10 +8021,16 @@ function chuyenTab(t){
   const on=document.querySelector('.tab.on'),tb=on&&on.parentElement; if(tb&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;
 }
 
-const TD_TRANG={tq:'Tổng quan',sx:'Sản xuất',ct:'Mặt hàng',kho:'Kho',chuoi:'Chuỗi truy xuất',ma:'Danh mục',bc:'Báo cáo',gv:'Giá vốn',sl:'Hệ thống',ho:'Tủ hồ sơ'};
+const TAB_NHOM=(()=>{const n={sx:['sx','chuoi'],bc:['bc','gv'],sl:['sl','ma','ho']},o={};for(const k in n)n[k].forEach(x=>o[x]=n[k]);return o})(); // S166
+const TAB_TEN2={sx:'Danh sách lô',chuoi:'Tra lô',bc:'Báo cáo',gv:'Giá vốn',sl:'Hệ thống',ma:'Danh mục mã',ho:'Tủ hồ sơ'};
+const TD_TRANG={tq:'Tổng quan',sx:'Sản xuất',ct:'Mặt hàng',kho:'Kho',chuoi:'Tra lô',ma:'Danh mục',bc:'Báo cáo',gv:'Giá vốn',sl:'Cài đặt',ho:'Tủ hồ sơ'};
 function ve(){dongBoDaDungHuong(); tuChotHetNL(); tuKhopSoHDNL(); // S153 · S159
   requestAnimationFrame(docao);
   {const t=$('tdTrang'); if(t)t.innerHTML='<i>/</i>'+esc(TD_TRANG[tab]||'')+(tab==='bc'&&(tuNgay||denNgay)?'<small>'+esc((tuNgay?vnNgay(tuNgay):'đầu')+' → '+(denNgay?vnNgay(denNgay):'nay'))+'</small>':'');}
+  { // S166: 10 tab gom còn 6 mục — mục phụ hiện thành nút con ở đầu trang, mục chính trên menu sáng theo nhóm
+    const g=TAB_NHOM[tab]||[], t2=$('tabs2');
+    if(t2){t2.innerHTML=g.map(k=>`<button type="button" class="t2${k===tab?' on':''}" data-tab2="${k}">${TAB_TEN2[k]}</button>`).join('');t2.style.display=g.length?'':'none'}
+    const c=g[0]; if(c&&c!==tab){const b=document.querySelector('.tab[data-tab="'+c+'"]'); if(b)b.classList.add('on')} }
   $('viewTQ').style.display = tab==='tq'?'':'none';
   $('viewCT').style.display = tab==='ct'?'':'none';
   $('viewMA').style.display = tab==='ma'||tab==='kho'||tab==='chuoi'?'':'none'; // 19/10/2026 S74: Kho vẽ vào cùng khung với Danh mục
@@ -8029,6 +8063,8 @@ document.querySelector('.tabs').addEventListener('click',e=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   ve();
 });
+
+$('tabs2').addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)chuyenTab(b.dataset.tab2)}); // S166
 
 /* Tổng quan: bấm "Xem … →"/mục việc cần làm thì sang đúng tab; bấm một mẻ thì mở lô đó ở Báo cáo */
 $('viewTQ').addEventListener('click',e=>{
