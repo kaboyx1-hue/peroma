@@ -2045,6 +2045,17 @@ html.hv-tat #huyHieu{transition:none}
 @media (max-width:1023.98px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em)!important}}
 /* dòng đang chọn: vạch san hô bên trái đủ báo "đang chọn" — tên giữ màu chữ thường, đỏ dành cho lỗi */
 :root .nh-r.on .nh-ten,:root .nh-r.on .mh-ten b{color:var(--tx)!important}
+/* S167 — bảng nguồn hương/nguyên liệu: chữ dài xuống dòng trong cột của nó, không đè cột bên */
+.nh-r .nh-nd,.nh-r .nh-ncc .nc-chip,.nh-r .nh-tt .ttc{white-space:normal;max-width:100%;overflow-wrap:break-word}
+.nh-r .nh-ncc .nc-chip{display:inline-block}
+.nh-kem,.nh-kem b,.nh-dau1-kem,.nh-dau1-kem b,.tti-kem{color:#6B4300!important} /* nền vàng nhạt ở cả 2 giao diện → chữ luôn đậm */
+@media (min-width:900px) and (max-width:1250px){ /* màn hẹp có khung chi tiết: bảng còn ~400px, xếp dòng như điện thoại */
+  .nh:not(.mh) .nh-r{display:flex;flex-wrap:wrap;gap:3px 10px;padding:11px 12px}
+  .nh:not(.mh) .nh-r .nh-ten{order:1;flex:1 1 50%}.nh:not(.mh) .nh-r .nh-tt{order:2}
+  .nh:not(.mh) .nh-r .nh-ncc{order:3;flex:0 0 100%}
+  .nh:not(.mh) .nh-r .nh-so,.nh:not(.mh) .nh-r .nh-ngay{order:4;font-size:12.5px}
+  .nh:not(.mh) .nh-r.nh-tde{display:none}
+}
 /* S166 — gom menu: mục phụ ẩn khỏi menu, hiện thành nút con dưới tiêu đề trang */
 .tabs .tab.phu,.tabs .tab-nhom{display:none!important}
 .tabs2{display:flex;flex-wrap:wrap;gap:6px;margin:0 12px 14px}
@@ -2058,9 +2069,9 @@ html.hv-tat #huyHieu{transition:none}
 <div class="app">
   <div class="stick">
     <div class="bar">
-      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 11/12/2026-S166</span></i></h1>
+      <h1>Pha hương liệu <em class="adm">ADMIN</em><i>ĐỊNH MỨC &amp; CÔNG THỨC<span class="ban-an"> · BẢN 12/12/2026-S167</span></i></h1>
       <button class="tbtn" id="btnSangToi" type="button">☀</button>
-      <div class="verFoot">BẢN 11/12/2026-S166</div>
+      <div class="verFoot">BẢN 12/12/2026-S167</div>
       <a class="tbtn" href="nhanvien.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block" title="Mở app Nhân viên ở tab mới — xem nhanh không cần thoát Admin">👷 Nhân viên</a>
       <button class="tbtn" id="editBtn">Quản lý</button>
     </div>
@@ -5581,7 +5592,7 @@ const loHTML=(x,nho)=>{const l=x.lo;if(!l)return '—';const no=l.sau===0&&x.lo.
   return nho?t+`<small>${ghi}</small>`:t+`<small class="nh-nd">${ghi}</small>`};
 const thanhCon=l=>{const p=l&&l.nhap>0?Math.max(0,Math.min(100,l.con/l.nhap*100)):0;return `<i class="tcon${l&&l.con<=0?' het':p<25?' sap':''}"><i style="width:${p}%"></i></i>`};
 /* trạng thái: mỗi loại 1 màu + 1 biểu tượng riêng (khách: "màu Sẵn sàng và các cảnh báo trùng nhau sao nhìn được") */
-const TT_NGUON={kem:['🎁','Đi kèm nguyên liệu','kem'],am:['⛔','Kho âm','am'],het:['⛔','Hết hàng','am'],sap:['⏳','Sắp hết','sap'],no:['💳','Nợ dữ liệu','no'],hd:['🧾','Chưa có HĐ','hd'],chua:['📝','Chưa khai NCC','chua'],xn:['⚖️','Chờ xác nhận tồn','sap'],ok:['✅','Sẵn sàng','ok']};
+const TT_NGUON={kem:['✅','Không cần phủ hương','kem'],am:['⛔','Kho âm','am'],het:['⛔','Hết hàng','am'],sap:['⏳','Sắp hết','sap'],no:['💳','Nợ dữ liệu','no'],hd:['🧾','Chưa có HĐ','hd'],chua:['📝','Chưa khai NCC','chua'],xn:['⚖️','Chờ xác nhận tồn','sap'],ok:['✅','Sẵn sàng','ok']};
 /* S112 (khách: "mấy nút như nợ dữ liệu phải cho phép nhấn vào rồi đẩy thẳng tới location đó"): nhãn tình trạng bấm được — chọn đúng vật tư, cuộn tới đúng chỗ xử lý rồi nháy sáng. */
 const TT_DEN={xn:'[data-khophd]',no:'[data-denno]',hd:'.nh-hdon',am:'.nh-ton',het:'.nh-ton',sap:'.nh-ton',chua:'[data-themnguon]'};
 const ttDenAttr=(k,den)=>den&&TT_DEN[k]?` data-ttden="${esc(k+'|'+den)}" role="button" tabindex="0"`:'';
@@ -5622,7 +5633,7 @@ function ttNguon(loai,ten){
      chỉ tính sau kiểm kê → hai chữ khác nghĩa. Nay tách đúng 3 số của phép tính; phần mua trước kiểm kê ghi riêng là "đã nằm trong số đếm". */
   const kk=loai==='nl'&&ton!==null?(()=>{const tk=tonKhoNguyenLieu[ten]||{}, sau=e=>nlMuaSauKK(e,tk), mua=ds.filter(sau).reduce((a,e)=>a+num(e.soKg),0);
     return {con:num(tk.con),ngay:tk.capNhat||'',tu:!!((tk.dcLog||[]).slice(-1)[0]||{}).tuDong,mua:Math.round(mua*1000)/1000,truoc:Math.round(ds.filter(e=>!sau(e)).reduce((a,e)=>a+num(e.soKg),0)*1000)/1000,khongTs:ds.filter(e=>!e.ts&&num(e.soKg)>0).length}})():null;
-  return {kk,kem,ds,dung,eMoi,ton,no,ngay,sap,am:kem?false:am,nhom,gia,chips:kem?chip('ok','🎁 Đi kèm NL'):chips,xn,can:!kem&&nhom!=='ngung'&&(am||no>0||sap||xn),thieuHD,khongHD,nhap,daDung,ttK,lo:loDangDung(loai,ten)};
+  return {kk,kem,ds,dung,eMoi,ton,no,ngay,sap,am:kem?false:am,nhom,gia,chips:kem?chip('ok','Không cần phủ hương'):chips,xn,can:!kem&&nhom!=='ngung'&&(am||no>0||sap||xn),thieuHD,khongHD,nhap,daDung,ttK,lo:loDangDung(loai,ten)};
 }
 const nhChonCua=(loai,ten0)=>{const k=[...moTra].filter(x=>x.startsWith('ncc-'+loai+'-')).pop();return k?k.slice(('ncc-'+loai+'-').length):ten0};
 function veBangNguon(loai,dsTen,huongDan){
@@ -5641,7 +5652,7 @@ function veBangNguon(loai,dsTen,huongDan){
     if(x.no)return c('no',`${x.no} mẻ chưa có ${loai==='h'?'lần mua':'hoá đơn'} để trừ → ghi lần mua còn thiếu`);
     if(x.sap)return c('sap',`Còn dùng khoảng ${x.ngay} ngày → nên nhập thêm`);return ''};
   const dong=t=>{const x=tt[t];return `<button type="button" class="nh-r${t===chon?' on':''}" data-nhchon="${loai}:${esc(t)}" data-nhtim="${esc((t+' '+x.dung).toLowerCase())}">
-      <span class="nh-c nh-ten">${esc(t)}${lyDo(t,x)}${loai==='h'?(()=>{const n=new Set(nk.filter(r=>!r.huy&&r.huong===t).map(r=>r.sp)).size;return n?`<small class="nh-nd nh-mxg">${t===chon?'▾':'▸'} dùng cho ${n} mặt hàng · xem tỉ lệ</small>`:''})():''}</span><span class="nh-c nh-ncc">${x.kem?'<span class="nc-chip ok">🎁 Đi kèm nguyên liệu</span>':x.ds.length?esc(x.dung||'— chưa chọn —'):'<span class="nc-chip chua">Chưa khai</span>'}</span>
+      <span class="nh-c nh-ten">${esc(t)}${lyDo(t,x)}${loai==='h'?(()=>{const n=new Set(nk.filter(r=>!r.huy&&r.huong===t).map(r=>r.sp)).size;return n?`<small class="nh-nd nh-mxg">${t===chon?'▾':'▸'} dùng cho ${n} mặt hàng · xem tỉ lệ</small>`:''})():''}</span><span class="nh-c nh-ncc">${x.kem?'—':x.ds.length?esc(x.dung||'— chưa chọn —'):'<span class="nc-chip chua">Chưa khai</span>'}</span>
       <span class="nh-c nh-so">${x.gia!==null?fmt(x.gia)+' đ/kg':'—'}</span><span class="nh-c nh-so${x.ton!==null&&x.ton<0?' am':''}"><b>${x.ton===null?'—':(x.ton<0?'−':'')+fmtSo(Math.abs(x.ton))+' kg'}</b>${x.kk?`<small class="nh-nd" title="Tồn = ${x.kk.tu?'số khớp sổ hoá đơn (tự động)':'số kiểm kê'}${x.kk.ngay?' ngày '+esc(x.kk.ngay):''} + nhập sau kiểm kê − dùng sau kiểm kê">${x.kk.tu?'khớp sổ HĐ':'kiểm kê'} ${fmtSo(x.kk.con)} + nhập ${fmtSo(x.kk.mua)} − dùng ${fmtSo(x.daDung)}</small>`:x.ds.length?`<small class="nh-nd">${x.ton===null||x.nhap>=x.ton+x.daDung-0.001?'nhập '+fmtSo(x.nhap)+' · ':''}đã dùng ${fmtSo(x.daDung)} kg</small>`:''}</span>
       <span class="nh-c nh-ngay">${loHTML({...x,ten:t},2)}</span><span class="nh-c nh-tt">${x.ttK.map(([k,th])=>ttChu(k,'',loai+':'+t)).join('')}</span></button>`+(loai==='h'&&t===chon?`<div class="nh-mxin">${veMatXichHuong(t)}</div>`:'')};
   const bang=NHOM.map(([n,ten])=>{const d=ds.filter(t=>tt[t].nhom===n);return d.length?`<div class="nh-nhom nh-${n}">${ten}</div>`+d.map(dong).join(''):''}).join('');
@@ -5751,7 +5762,7 @@ function veKhoiNguon(loai,ten){
   const o1=(nhan,gt,c)=>`<div class="nh-o${c?' '+c:''}"><span>${nhan}</span><b>${gt}</b></div>`;
   let r=`<div class="ncc-card nh-ct nc-${x.nhom==='am'?'het':x.nhom}">
     <div class="nh-ct-dau"><button type="button" class="lop-luib nh-lui" data-nhve="1">← ${loai==='h'?'Nguồn hương liệu':'Nguồn nguyên liệu'}</button><b class="ncc-ten">${esc(ten)}</b><span class="khoi-tt">${x.ttK.map(([k,t])=>ttChu(k,t,loai+':'+ten)).join('')||(ds.length?'':'<span class="nc-chip chua">Chưa khai nhà cung cấp</span>')}</span></div>
-    ${x.kem?`<div class="nh-dau1 nh-dau1-kem"><b>🎁 Hương đi kèm nguyên liệu</b> — không mua riêng, không cần hoá đơn riêng; chi phí đã nằm trong giá nguyên liệu. Mẻ dùng hương này chỉ ghi định lượng (gam). Bỏ tích ở ô bên dưới nếu sau này mua riêng.</div>`:ds.length?'':`<div class="nh-dau1"><b>${loai==='h'?'Hương':'Nguyên liệu'} này chưa khai nhà cung cấp.</b> Khai 1 lần: tên nhà cung cấp, số tiền, số kg mua, số hoá đơn — app tự tính giá và tồn kho.
+    ${x.kem?`<div class="nh-dau1 nh-dau1-kem"><b>Không cần phủ hương</b>Cát mua về đã có sẵn mùi, nên không mua hương riêng và không cần hoá đơn hương. Bỏ tích ở ô bên dưới nếu sau này mua riêng.</div>`:ds.length?'':`<div class="nh-dau1"><b>${loai==='h'?'Hương':'Nguyên liệu'} này chưa khai nhà cung cấp.</b> Khai 1 lần: tên nhà cung cấp, số tiền, số kg mua, số hoá đơn — app tự tính giá và tồn kho.
       <button type="button" class="nh-nhap" data-themnguon="${loai}:${esc(ten)}">+ Khai nhà cung cấp đầu tiên</button></div>`}
     <div class="nh-so4">${o1('Tồn kho thực',x.ton===null?'—':(x.ton<0?'−':'')+fmtSo(Math.abs(x.ton))+' kg',x.ton!==null&&x.ton<0?'am':'')}${o1(loai==='h'?'Lần mua đang dùng':'Hoá đơn đang dùng',loHTML({...x,ten}))}${o1('Nhà cung cấp',ds.length?esc(dung||'— chưa chọn —'):'—')}${o1('Giá / kg',x.gia!==null?fmt(x.gia)+' đ/kg':'—')}</div>
     ${loai==='h'?veMatXichHuong(ten):''}${veSoDung(loai,ten,x)}
@@ -5765,7 +5776,7 @@ function veKhoiNguon(loai,ten){
       <label><input type="checkbox" data-khonghd="${loai}:${esc(ten)}"${x.khongHD?' checked':''}> Không cần hoá đơn (tắt nhắc)</label>
       ${loai==='nl'?`<div class="nh-dungsai">Lô làm trước ngày trên hoá đơn vẫn được tính vào hoá đơn đó nếu chênh không quá <input type="number" min="0" max="365" step="1" data-dungsai="${esc(ten)}" value="${dungSaiNL(ten)}" aria-label="Số ngày cho phép"> ngày</div>`:''}</details>`:''}
     ${loai==='h'?'':veMatXich(loai,ten)}${loai==='nl'?veLienQuanNL(ten):''}
-    ${loai==='h'&&!isUnscented(ten)?`<label class="nh-kem"><input type="checkbox" data-kemnl="${esc(ten)}"${x.kem?' checked':''}> 🎁 Hương này <b>đi kèm nguyên liệu</b> — không mua riêng, giá đã tính trong giá nguyên liệu (chỉ ghi định lượng)</label>`:''}
+    ${loai==='h'&&!isUnscented(ten)?`<label class="nh-kem"><input type="checkbox" data-kemnl="${esc(ten)}"${x.kem?' checked':''}> <b>Không cần phủ hương</b>: cát mua về đã có sẵn mùi này</label>`:''}
     <div class="nh-ls"><b class="nh-lst">Lịch sử nhà cung cấp và giá</b>`;
   if(!ds.length&&!x.kem)r+=`<div class="log" style="margin:6px 0 0">Chưa khai nhà cung cấp nào — bấm "+ Khai nhà cung cấp đầu tiên" ở trên.</div>`;
   else{
@@ -6799,7 +6810,7 @@ function giaThanhMe(r){const p=sp.find(x=>x.ten===r.sp), kgTP=kgTPMe(r), dong=[]
       q=kem?null:eh&&num(eh.soKg)>0?quyVAT(num(eh.gia)/num(eh.soKg),eh.vat):null, snap=r.giaHuongTheoGLucSX!==undefined&&r.giaHuongTheoGLucSX!==null,
       gKg=kem?0:q?q.gia:(snap?num(r.giaHuongTheoGLucSX):giaHuongHienTai(r.huong))*1000, kg=Math.round(ml/1000*1000)/1000;
     if(!kem&&!(gKg>0))thieu.push(r.huong);
-    dong.push({nhom:'Hương',ten:r.huong,sl:kg,dv:'kg',gia:gKg,tien:kem?0:gKg*ml/1000,nguon:kem?'🎁 đi kèm nguyên liệu — đã trong giá NL':eh?('lần mua '+(eh.ncc||'')+' '+(eh.ngay||'')+(eh.soHD?' · HĐ '+eh.soHD:'')):snap?'giá lúc sản xuất (gồm VAT)':gKg>0?'giá hiện tại':'chưa có giá'})}
+    dong.push({nhom:'Hương',ten:r.huong,sl:kg,dv:'kg',gia:gKg,tien:kem?0:gKg*ml/1000,nguon:kem?'không cần phủ hương, mùi có sẵn trong cát':eh?('lần mua '+(eh.ncc||'')+' '+(eh.ngay||'')+(eh.soHD?' · HĐ '+eh.soHD:'')):snap?'giá lúc sản xuất (gồm VAT)':gKg>0?'giá hiện tại':'chưa có giá'})}
   const cb=chiPhiBaoBiRecord(r), bb=r.baoBiLucSX||tinhBaoBiMe(r).ds||[];
   bb.forEach(b=>{const g=num(b.giaCai), sc=num(b.sl)>0&&soBaoMe>0?num(b.sl)*soBaoMe:num(b.soCai); if(!(g>0))thieu.push(b.ten); dong.push({nhom:'Bao bì',ten:b.ten,sl:sc,dv:'cái',gia:g,tien:g*sc,nguon:cb&&cb.snap?'giá lúc sản xuất':'giá hiện tại'})});
   if(!bb.length&&p&&!khongTem(p))thieu.push('bao bì (chưa gán cho quy cách '+(r.quyCach||'')+')');
@@ -8123,7 +8134,7 @@ $('viewMA').addEventListener('input',e=>{const l=e.target.dataset.nhtimin; if(l=
   k.querySelectorAll('.nh-nhom').forEach(g=>{let n=g.nextElementSibling,co=false;while(n&&n.matches('.nh-r[data-nhtim]')){if(n.style.display!=='none')co=true;n=n.nextElementSibling}g.style.display=co?'':'none'});
 });
 $('viewMA').addEventListener('change',e=>{
-  const kn=e.target.dataset.kemnl; if(kn!==undefined){tonKhoHuong[kn]={...(tonKhoHuong[kn]||{}),kemNL:e.target.checked}; ghiAudit('stock',kn,'HUONG_KEM_NL',null,{kemNL:e.target.checked}); nk.forEach(r=>{if(e.target.checked&&r.huong===kn&&!r.huy&&r.giaHuongTheoGLucSX===null){r.giaHuongTheoGLucSX=0;r.chiPhiHuongLucSX=0}}); luuNgay(); veMa(); bao(e.target.checked?'Đã đánh dấu '+kn+' đi kèm nguyên liệu':'Đã bỏ đánh dấu'); return}
+  const kn=e.target.dataset.kemnl; if(kn!==undefined){tonKhoHuong[kn]={...(tonKhoHuong[kn]||{}),kemNL:e.target.checked}; ghiAudit('stock',kn,'HUONG_KEM_NL',null,{kemNL:e.target.checked}); nk.forEach(r=>{if(e.target.checked&&r.huong===kn&&!r.huy&&r.giaHuongTheoGLucSX===null){r.giaHuongTheoGLucSX=0;r.chiPhiHuongLucSX=0}}); luuNgay(); veMa(); bao(e.target.checked?'Đã đánh dấu '+kn+': không cần phủ hương':'Đã bỏ đánh dấu'); return}
   const kh=e.target.dataset.khonghd; if(kh!==undefined){const {loai,ten}=parseNguonKey(kh), m=tonKhoMapCua(loai); m[ten]={...(m[ten]||{}),khongHD:e.target.checked}; luuNgay(); veMa(); return}
   const nd=e.target.dataset.nguondung;
   if(nd!==undefined){
@@ -8517,7 +8528,7 @@ const BSL={
    {k:'ten',t:'Tên hương',w:220,khoa:r=>isUnscented(r.goc.ten)?'"Không mùi" là mục cố định':'',kt:(v,r,ds)=>!String(v).trim()?'Không được để trống':bslTrung(ds,'ten',v,r.id)?'Trùng tên':''},
    {k:'ma',t:'Mã hương',g:'khối 2 số lô',w:96,khoa:r=>isUnscented(r.goc.ten)?'Mã 00 dành riêng cho Không mùi':'',kt:(v,r,ds)=>v===''?'':!bslMa2(v)?'Phải đúng 2 chữ số':v==='00'?'00 dành riêng cho Không mùi':bslTrung(ds,'ma',v,r.id)?'Mã đã có hương dùng':''},
    {k:'khongHD',t:'Không cần HĐ',g:'tắt nhắc số HĐ',w:110,bat:1,khoa:r=>isUnscented(r.goc.ten)?'Không áp dụng':''},
-   {k:'kem',t:'Đi kèm nguyên liệu',g:'giá đã trong NL',w:130,bat:1,khoa:r=>isUnscented(r.goc.ten)?'Không áp dụng':''},
+   {k:'kem',t:'Không cần phủ hương',g:'cát có sẵn mùi',w:130,bat:1,khoa:r=>isUnscented(r.goc.ten)?'Không áp dụng':''},
    {k:'ton',t:'Tồn kho',g:'chỉ xem',so:1,w:96,tinh:r=>{const t=tonThucKg(r.goc.ten);return t===null?'—':fmtSo(t)+' kg'}}],
    nap:()=>kho.map(h=>{const d={ten:h,ma:maHuong[h]||'',khongHD:!!(tonKhoHuong[h]&&tonKhoHuong[h].khongHD),kem:huongKemNL(h)};return {id:'h:'+h,ref:h,goc:{...d},moi:{...d}}}),
    ap:r=>{const h=r.goc.ten;if(isUnscented(h))return;maHuong[h]=String(r.moi.ma).trim();
